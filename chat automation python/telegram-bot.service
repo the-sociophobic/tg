@@ -1,0 +1,26 @@
+[Unit]
+Description=Telegram AI Bot (Telethon + Groq)
+After=network.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_USER
+WorkingDirectory=/home/YOUR_USER/telegram_ai_bot
+ExecStart=/home/YOUR_USER/telegram_ai_bot/venv/bin/python bot.py
+
+# Автоперезапуск при падении
+Restart=always
+RestartSec=10
+StartLimitInterval=60
+StartLimitBurst=5
+
+# Логи
+StandardOutput=append:/var/log/telegram_bot.log
+StandardError=append:/var/log/telegram_bot_error.log
+
+# Переменные окружения
+EnvironmentFile=/home/YOUR_USER/telegram_ai_bot/.env
+
+[Install]
+WantedBy=multi-user.target
